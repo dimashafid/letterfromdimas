@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── FONTS ─────────────────────────────────────────────── */
+.lora     { font-family: 'Lora', serif; }
+.caveat   { font-family: 'Caveat', cursive; }
+.dm-serif { font-family: 'DM Serif Display', serif; }
+
+/* ─── KEYFRAMES ─────────────────────────────────────────── */
+@keyframes twinkle {
+  from { opacity: var(--min-op, 0.1); }
+  to   { opacity: 1; }
+}
+
+@keyframes floatEnv {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes flyBat {
+  from { transform: translateX(-60px); }
+  to   { transform: translateX(110vw); }
+}
+
+@keyframes flapWing {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.25); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes waveBar {
+  from { height: 4px; }
+  to   { height: var(--h, 20px); }
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-6px) scale(1.1); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-5deg); }
+  50%       { transform: rotate(5deg); }
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+@keyframes explodeShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-5px) rotate(-3deg); }
+  40%       { transform: translateX(5px) rotate(3deg); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+@keyframes explodePop {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes sparkFly {
+  0%   { transform: scale(1) translate(0, 0); opacity: 1; }
+  100% { transform: scale(0) translate(var(--tx, 0), var(--ty, 0)); opacity: 0; }
+}
+
+@keyframes coverFade {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* ─── BACKGROUND SKY ────────────────────────────────────── */
+.sky {
+  background: linear-gradient(
+    180deg,
+    #050510 0%,
+    #0d0d2b 40%,
+    #1a0a2e 70%,
+    #0d0a1a 100%
+  );
+}
+
+/* ─── STARS ─────────────────────────────────────────────── */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur, 2s) ease-in-out infinite alternate;
+}
+
+/* ─── BATS ──────────────────────────────────────────────── */
+.bat-fly {
+  position: absolute;
+  animation: flyBat var(--fly-dur, 14s) linear infinite;
+}
+
+.bat-wing {
+  animation: flapWing 0.28s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+/* ─── ENVELOPE ──────────────────────────────────────────── */
+.envelope-float {
+  animation: floatEnv 3s ease-in-out infinite;
+}
+
+.envelope {
+  background: #c8c0b0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* ─── COVER FADE ────────────────────────────────────────── */
+.cover-fade {
+  animation: coverFade 0.7s ease forwards;
+}
+
+/* ─── PAPER (LETTER) ────────────────────────────────────── */
+.paper {
+  width: min(560px, 93vw);
+  min-height: min(640px, 86vh);
+  max-height: 90vh;
+  background: #faf6ef;
+  border-radius: 4px;
+  padding: 48px 50px 56px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.paper-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(180, 200, 220, 0.18) 31px,
+    rgba(180, 200, 220, 0.18) 32px
+  );
+  background-position: 0 56px;
+  pointer-events: none;
+}
+
+.margin-line {
+  position: absolute;
+  left: 62px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(200, 150, 150, 0.25);
+  pointer-events: none;
+}
+
+/* ─── PAGE ANIMATION ────────────────────────────────────── */
+.page-in {
+  animation: pageIn 0.4s ease forwards;
+}
+
+/* ─── TAPE DECORATION ───────────────────────────────────── */
+.tape {
+  width: 76px;
+  height: 24px;
+  background: rgba(220, 200, 150, 0.42);
+  border-radius: 2px;
+}
+
+/* ─── NAV BUTTON ────────────────────────────────────────── */
+.nav-btn {
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #8b5e3c;
+  color: #f5e6c8;
+  border: none;
+  font-size: 26px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 30;
+}
+
+.nav-btn:hover {
+  background: #a0723a;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* ─── LETTER BUTTON ─────────────────────────────────────── */
+.letter-btn {
+  font-size: 17px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.letter-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+/* ─── MUTE BUTTON ───────────────────────────────────────── */
+.mute-btn {
+  background: #3a2a1a;
+  color: #f5e6c8;
+  border: 2px solid #8b5e3c;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mute-btn:hover {
+  background: #5a3a2a;
+}
+
+/* ─── WAVEFORM ──────────────────────────────────────────── */
+.wave-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: #92694a;
+  animation: waveBar var(--d, 0.4s) ease-in-out infinite alternate;
+}
+
+/* ─── TEXT DECORATIONS ──────────────────────────────────── */
+.highlight {
+  background: rgba(255, 220, 0, 0.3);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.squiggle {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #c0392b;
+}
+
+/* ─── ANIMATIONS ────────────────────────────────────────── */
+.wobble     { display: inline-block; animation: wobble 2s ease-in-out infinite; }
+.heart-float{ display: inline-block; animation: heartFloat 2s ease-in-out infinite; }
+.pulse-hint { animation: pulseHint 2s ease-in-out infinite; }
+
+/* ─── EXPLODE CLASSES ───────────────────────────────────── */
+.explode-shake { animation: explodeShake 0.5s ease; }
+.explode-pop   { animation: explodePop 0.3s ease forwards; }
+
+/* ─── SPARKS ────────────────────────────────────────────── */
+.spark {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: sparkFly 0.65s ease-out forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar               { width: 4px; }
+::-webkit-scrollbar-track         { background: transparent; }
+::-webkit-scrollbar-thumb         { background: rgba(146, 105, 74, 0.35); border-radius: 2px; }
